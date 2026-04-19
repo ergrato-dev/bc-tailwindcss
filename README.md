@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="_assets/bootcamp-header.svg" alt="Bootcamp TailwindCSS Zero to Hero" width="800">
+  <img src="assets/bootcamp-header.svg" alt="Bootcamp TailwindCSS Zero to Hero" width="800">
 </p>
 
 <p align="center">
@@ -241,7 +241,7 @@ Puedes compartir y adaptar el material siempre que des crédito, no lo uses con 
 
 <p align="center">
   <a href="bootcamp/week-01-html_semantico_y_css_esencial">Comenzar Semana 1</a> •
-  <a href="_docs">Ver Documentación</a> •
+  <a href="docs">Ver Documentación</a> •
   <a href="https://github.com/ergrato-dev/bc-tailwindcss/issues">Reportar Issue</a>
 </p>
 

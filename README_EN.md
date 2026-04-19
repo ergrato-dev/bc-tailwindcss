@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="_assets/bootcamp-header.svg" alt="TailwindCSS Bootcamp — Zero to Hero" width="800">
+  <img src="assets/bootcamp-header.svg" alt="TailwindCSS Bootcamp — Zero to Hero" width="800">
 </p>
 
 <p align="center">
