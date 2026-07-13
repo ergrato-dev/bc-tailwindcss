@@ -11,7 +11,7 @@ Este es un **Bootcamp de TailwindCSS Zero to Hero** estructurado para llevar a e
 - **Total de horas**: ~96 horas
 - **Nivel de salida**: Desarrollador Frontend Junior (UI/TailwindCSS)
 - **Enfoque**: TailwindCSS moderno con Tailwind v4+, integración con React/Next.js
-- **Stack**: TailwindCSS 4+, Node.js 22+, PostCSS, Vite, React 19+, Next.js 15+
+- **Stack**: TailwindCSS 4+, Node.js 22+, PostCSS, Vite, React 19+, Next.js 16+
 
 ---
 
@@ -82,7 +82,7 @@ Al finalizar el bootcamp, los estudiantes serán capaces de:
 
 #### **Ecosistema & Producción (Semana 12)** - 8 horas
 
-- Integración con React y Next.js 15+
+- Integración con React y Next.js 16+
 - daisyUI y shadcn/ui
 - Optimización y purging en producción
 - Proyecto final integrador

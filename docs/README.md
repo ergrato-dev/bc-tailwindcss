@@ -18,7 +18,7 @@ Esta carpeta contiene documentación que aplica a todo el bootcamp.
 | Herramienta | Versión Mínima | Instalación |
 |-------------|---------------|-------------|
 | Node.js     | 22+           | [nodejs.org](https://nodejs.org/) |
-| pnpm        | 9+            | `corepack enable` |
+| pnpm        | 10+           | `corepack enable` |
 | Git         | 2.40+         | [git-scm.com](https://git-scm.com/) |
 | VS Code     | 1.85+         | [code.visualstudio.com](https://code.visualstudio.com/) |
 

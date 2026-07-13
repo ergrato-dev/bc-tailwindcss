@@ -110,11 +110,11 @@ bootcamp/week-XX-main_topic/
 |---------------|-----------|-------------------------------|
 | TailwindCSS   | **4+**    | Utility-first CSS framework   |
 | Node.js       | **22+**   | JavaScript runtime            |
-| pnpm          | **9+**    | Package manager               |
+| pnpm          | **10+**   | Package manager               |
 | Vite          | **6+**    | Bundler and dev server        |
 | PostCSS       | **8+**    | CSS processor                 |
 | React         | **19+**   | UI library (week 12)          |
-| Next.js       | **15+**   | React framework (week 12)     |
+| Next.js       | **16+**   | React framework (week 12)     |
 
 **Development environment**: Node.js + Vite + pnpm (❌ DO NOT use CDN for learning)
 
