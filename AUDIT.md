@@ -136,7 +136,7 @@ v7 y v9. YAML validado tras el cambio.
 
 ---
 
-## 7. Actualidad — pisos de versión mínima (aplicado parcialmente)
+## 7. Actualidad — pisos de versión mínima (aplicado)
 
 Comparado contra el estado real del ecosistema a julio 2026 (verificado vía búsqueda web y
 GitHub releases, no memoria):
@@ -145,22 +145,31 @@ GitHub releases, no memoria):
 |---|---|---|---|
 | pnpm | 9+ | 11.x (pnpm 10 abr-2026, pnpm 11 abr-2026) | **Aplicado**: piso subido a `10+` |
 | Next.js | 15+ | 16.2.7 | **Aplicado**: piso subido a `16+` |
-| Vite | 6+ | 8.0 (Rolldown, mar-2026) | **Identificado, NO aplicado** — ver justificación |
+| Vite | 6+ | 8.0 (Rolldown, mar-2026) | **Aplicado**: piso subido a `8+` (ver verificación abajo) |
 | Node.js | 22+ | 22 LTS mantenimiento, 24 LTS activo, 26 Current | Sin cambio — 22+ sigue siendo un piso válido |
 | React | 19+ | 19.2.7 | Sin cambio — mismo major vigente |
 | TailwindCSS | 4+ | 4.3.2 | Sin cambio — mismo major vigente |
 | PostCSS | 8+ | 8.x | Sin cambio — mismo major desde hace años |
 
-**Por qué no se subió el piso de Vite**: Vite 8 (marzo 2026) reescribe el bundler sobre Rolldown
-(Rust) — es un cambio de arquitectura interna, no solo un bump de versión menor. Ninguno de los
-comandos documentados en el bootcamp fija una versión de Vite (`pnpm create vite@latest` siempre
-instala la última), así que el piso es puramente informativo, pero subirlo a ciegas sin validar
-que ningún ejemplo de configuración (`vite.config.js`, plugin `@tailwindcss/vite`) depende de
-comportamiento específico de Vite 6/7 es más riesgo que beneficio para un fix mecánico. Se deja
-documentado aquí como recomendación para una revisión dedicada.
+**Vite — por qué ahora sí se subió el piso**: en la primera pasada de esta auditoría se dejó el
+piso de Vite en `6+` porque Vite 8 (marzo 2026) reescribe el bundler sobre Rolldown (Rust) y no se
+había verificado si el plugin `@tailwindcss/vite` (usado en `week-02/1-teoria/
+02-instalacion-vite-tailwind.md`) o `rollup-plugin-visualizer` (usado en `week-12/1-teoria/
+05-optimizacion-produccion.md`) eran compatibles. Se verificó en una segunda pasada:
+
+- `@tailwindcss/vite@4.3.2` (la versión actual, la misma que ya usa el repo) declara en su
+  `package.json` publicado `peerDependencies.vite: "^5.2.0 || ^6 || ^7 || ^8"` (consultado
+  directamente contra el registro de npm) — soporte pleno de Vite 8, a diferencia de marzo-2026
+  cuando solo existía como tag "insiders" sin publicar de forma estable.
+- `rollup-plugin-visualizer` es compatible con Rolldown según su propia documentación — el plugin
+  API de Rolldown es compatible con el de Rollup.
+- Ningún comando documentado en el bootcamp fija una versión de Vite (`pnpm create vite@latest`
+  siempre instala la última), así que no hay ningún comando exacto que se pudiera romper.
+
+Con el riesgo original ya descartado por verificación directa, se sube el piso de `6+` a `8+`.
 
 **Archivos modificados**: `README.md`, `README_EN.md`, `docs/README.md`,
-`.github/copilot-instructions.md`.
+`.github/copilot-instructions.md` (pnpm/Next.js); `README.md`, `README_EN.md` (Vite).
 
 ---
 
@@ -175,17 +184,39 @@ es coherente con el estándar mayoritario del catálogo.
 
 ---
 
-## Fuera de alcance (identificado, no aplicado)
+## 9. Estándares bc-\* — `.github/instructions/` + `.github/prompts/` (investigado, se descarta)
 
-- **`.github/instructions/*.instructions.md` + `.github/prompts/*.prompt.md`**: patrón visto en
-  repos `bc-*` más nuevos del catálogo (según auditoría reciente de `bc-react`, que referencia
-  `bc-tanstack` como ejemplo). Fabricar contenido nuevo de convenciones específico para Tailwind
-  no es un fix mecánico de auditoría — se deja como mejora recomendada, no como hallazgo
-  obligatorio.
+La primera pasada de esta auditoría dejó este ítem como "mejora recomendada", citando la
+auditoría reciente de `bc-react` (que a su vez citaba a `bc-tanstack` como ejemplo de "repos `bc-*`
+más nuevos" con `.github/instructions/*.instructions.md` + `.github/prompts/*.prompt.md`). Esa
+afirmación no estaba verificada contra el catálogo completo — se hizo ahora.
+
+Se listaron los 48 repos `bc-*` locales por fecha del primer commit y se comprobó cuáles tienen
+`.github/instructions/` y `.github/prompts/`:
+
+- El patrón existe en 8 repos, todos creados en una ventana concreta de ~5 semanas (18-abr a
+  22-may-2026): `bc-go`, `bc-mcp`, `bc-devops`, `bc-ia-instructores`, `bc-tanstack`, `bc-astro`,
+  `bc-cloudflare`, `bc-websockets`, `bc-disenio-bdd`.
+- **Cero de los 6 repos creados después de esa ventana lo tienen**: `bc-blender` (31-may),
+  `bc-makefile` (04-jun), `bc-curl` (16-jun), `bc-vim` (20-jun), `bc-gitlab` (21-jun), `bc-cobol`
+  (21-jun). Verificado con `git log --diff-filter=A -- .github/instructions .github/prompts` en
+  `bc-blender` y `bc-makefile`: el patrón **nunca existió** ahí — no es que se haya eliminado
+  después, nunca se adoptó en esos repos.
+
+**Conclusión**: fue un experimento de ~1 mes que el propio catálogo abandonó; a julio 2026 la
+dirección real y vigente del catálogo es **no usarlo**. La cita de la auditoría de `bc-react`
+estaba desactualizada. Adoptar este patrón ahora en bc-tailwindcss iría en contra de la tendencia
+real más reciente del catálogo, no a favor de ella — se descarta, no se crean archivos nuevos de
+instructions/prompts. Hallazgo cerrado por investigación, no requiere ninguna acción de código.
+
+---
+
+## Fuera de alcance (no son hallazgos, solo notas de alcance)
+
 - **Revalidación visual de los 54 SVG**: ya se corrigieron viewBox/width en el commit `e3f10d2`
   anterior a esta auditoría. Se verificó integridad de enlaces (todos los SVG referenciados
-  existen y viceversa) pero no se re-renderizó visualmente cada uno — fuera de alcance de una
-  auditoría basada en texto.
+  existen y viceversa) pero no se re-renderizó visualmente cada uno — no es un hallazgo roto, es
+  un tipo de chequeo distinto (visual) fuera del alcance de una auditoría basada en texto.
 
 ---
 
@@ -205,9 +236,14 @@ es coherente con el estándar mayoritario del catálogo.
 - `.github/workflows/close-prs.yml` — `actions/github-script` `v7.1.0` → `v9.0.0` (SHA pinneado)
 - `README.md`, `README_EN.md`, `docs/README.md`, `.github/copilot-instructions.md` — pnpm `9+` →
   `10+`, Next.js `15+` → `16+`
+- `README.md`, `README_EN.md` — Vite `6+` → `8+` (compatibilidad de `@tailwindcss/vite` y
+  `rollup-plugin-visualizer` verificada contra el registro de npm)
 
-## Pendiente de decisión (no aplicado, ver secciones 7 y "Fuera de alcance")
+## Pendientes
 
-- Revisión dedicada del piso de Vite (6+ → 7+/8+), validando que ningún ejemplo de configuración
-  dependa de comportamiento específico de versión.
-- Adopción de `.github/instructions/` + `.github/prompts/` como en repos hermanos más recientes.
+Ninguno. Los 2 ítems que quedaron abiertos en la primera pasada (piso de Vite, adopción de
+`.github/instructions/`+`.github/prompts/`) se investigaron y cerraron en la sección 7 y la
+sección 9 respectivamente — el primero con un fix aplicado, el segundo descartado con evidencia
+directa contra el catálogo completo de repos `bc-*`. La nota sobre revalidación visual de SVG no
+es un pendiente: es una aclaración de que ese tipo de chequeo (visual) queda fuera del alcance de
+una auditoría basada en texto, no un hallazgo sin resolver.
