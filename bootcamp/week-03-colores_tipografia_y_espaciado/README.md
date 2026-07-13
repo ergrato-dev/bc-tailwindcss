@@ -57,10 +57,11 @@ week-03-colores_tipografia_y_espaciado/
 
 | Tema | Duración | Descripción |
 |------|----------|-------------|
-| [Sistema de Colores](1-teoria/01-sistema-colores.md) | 35 min | Paleta extendida, tonos 50-950, opacidad con `/` |
+| [Sistema de Colores](1-teoria/01-paleta-colores.md) | 35 min | Paleta extendida, tonos 50-950, opacidad con `/` |
 | [Tipografía](1-teoria/02-tipografia.md) | 35 min | font-size, weight, family, line-height, letter-spacing, text-align |
-| [Escala de Espaciado](1-teoria/03-escala-espaciado.md) | 30 min | Padding, margin, gap con la escala 0-96 |
-| [Combinando todo](1-teoria/04-combinando-colores-tipo-espacio.md) | 20 min | Cómo aplicar en conjunto para resultados coherentes |
+| [Escala de Espaciado](1-teoria/03-espaciado.md) | 30 min | Padding, margin, gap con la escala 0-96 |
+| [Text Overflow y Wrapping](1-teoria/04-text-overflow-y-wrapping.md) | 20 min | Truncado, line-clamp, wrapping y alineación de texto |
+| [Sistema de Diseño y Coherencia](1-teoria/05-sistema-diseno-coherencia.md) | 20 min | Cómo aplicar color, tipografía y espaciado en conjunto para resultados coherentes |
 
 ### 2️⃣ Prácticas (3-3.5 horas)
 
@@ -190,7 +191,7 @@ Antes de pasar a la Semana 4, asegúrate de:
 </p>
 
 <p align="center">
-  <a href="1-teoria/01-sistema-colores.md">📖 Comenzar con Teoría</a> •
+  <a href="1-teoria/01-paleta-colores.md">📖 Comenzar con Teoría</a> •
   <a href="2-practicas/">💻 Ir a Prácticas</a> •
   <a href="3-proyecto/">🚀 Ver Proyecto</a>
 </p>

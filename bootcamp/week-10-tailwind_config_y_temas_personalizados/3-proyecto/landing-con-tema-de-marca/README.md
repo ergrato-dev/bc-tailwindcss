@@ -141,4 +141,4 @@ Elige **una** de estas opciones como base, o crea la tuya propia:
 ## 🔗 Navegación
 
 ← [Ejercicio 04 — Tema Completo](../../2-practicas/04-ejercicio-tema-completo/README.md)
-→ [Semana 11 — Plugins, Animaciones y Dark Mode](../../week-11-plugins_animaciones_y_dark_mode/README.md)
+→ [Semana 11 — Plugins, Animaciones y Dark Mode](../../../week-11-plugins_animaciones_y_dark_mode/README.md)

@@ -60,6 +60,7 @@ week-04-borders_shadows_sizing_y_estados/
 | [Shadows](1-teoria/02-shadows.md) | 25 min | box-shadow con `shadow-*`, ring utilities, drop-shadow |
 | [Sizing](1-teoria/03-sizing.md) | 30 min | w/h fijos, porcentuales, viewport, fraccionarios, auto, full |
 | [Estados Interactivos](1-teoria/04-estados-interactivos.md) | 35 min | hover, focus, active, disabled, group, peer |
+| [Group, Peer y Transiciones](1-teoria/05-group-peer-y-transiciones.md) | 25 min | `group`/`group-hover`, `peer`, `transition-*`, `duration-*`, `transform` |
 
 ### 2️⃣ Prácticas (3-3.5 horas)
 
