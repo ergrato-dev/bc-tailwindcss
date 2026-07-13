@@ -125,7 +125,7 @@ bootcamp/week-XX-main_topic/
 ### Prerequisites
 
 - **Node.js 22+** installed ([nodejs.org](https://nodejs.org/))
-- **pnpm** installed (`npm install -g pnpm`)
+- **pnpm** installed (`corepack enable`)
 - **Git** for version control
 - **VS Code** (recommended) with included extensions
 - Modern browser (Chrome, Firefox, Edge)

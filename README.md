@@ -125,7 +125,7 @@ bootcamp/week-XX-tema_principal/
 ### Prerrequisitos
 
 - **Node.js 22+** instalado ([nodejs.org](https://nodejs.org/))
-- **pnpm** instalado (`npm install -g pnpm`)
+- **pnpm** instalado (`corepack enable`)
 - **Git** para control de versiones
 - **VS Code** (recomendado) con extensiones incluidas
 - Navegador moderno (Chrome, Firefox, Edge)

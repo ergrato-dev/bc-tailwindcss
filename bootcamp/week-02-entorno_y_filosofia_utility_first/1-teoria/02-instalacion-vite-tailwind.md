@@ -23,7 +23,7 @@ node --version   # debe mostrar v22.x.x o superior
 pnpm --version   # debe mostrar 9.x o superior
 
 # Si no tienes pnpm:
-npm install -g pnpm
+corepack enable
 ```
 
 ---

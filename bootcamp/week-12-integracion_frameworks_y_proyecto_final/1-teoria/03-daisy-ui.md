@@ -48,9 +48,6 @@ daisyUI es un **plugin de TailwindCSS** que agrega clases semánticas de compone
 ```bash
 # En proyectos con Vite + Tailwind ya configurado
 pnpm add -D daisyui
-
-# O con npm
-npm install -D daisyui
 ```
 
 ```javascript
